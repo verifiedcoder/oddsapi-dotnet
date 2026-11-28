@@ -1,0 +1,49 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build-test-pack:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: |
+            10.0.x
+            11.0.x
+
+      - name: Restore
+        run: dotnet restore OddsAPI.NET.slnx
+
+      - name: Build (warnings as errors)
+        run: dotnet build OddsAPI.NET.slnx --no-restore -c Release -warnaserror
+
+      # All tests run offline: the sanity suite replays recorded fixtures, so no API key or
+      # network access is required and no quota is consumed.
+      - name: Test (net10.0 + net11.0)
+        run: dotnet test --solution OddsAPI.NET.slnx --no-build -c Release --coverage --coverage-output-format cobertura --results-directory ./coverage
+
+      - name: Upload coverage
+        uses: actions/upload-artifact@v4
+        with:
+          name: coverage
+          path: coverage
+
+      - name: Pack
+        run: dotnet pack Src/OddsApi/OddsApi.csproj --no-build -c Release -o ./artifacts
+
+      - name: Upload package
+        uses: actions/upload-artifact@v4
+        with:
+          name: nupkg
+          path: ./artifacts/*.*nupkg

@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/Solution Items/">
+    <File Path="CHANGELOG.md" />
+    <File Path="LICENSE" />
+    <File Path="README.md" />
+  </Folder>
+  <Folder Name="/Tests/">
+    <Project Path="Tests/OddsApi.SDK.Tests.Sanity/OddsApi.SDK.Tests.Sanity.csproj" Id="0e44d9ec-5643-47a5-b469-69ca7938eae6" />
+    <Project Path="Tests/OddsApi.Tests.Unit/OddsApi.Tests.Unit.csproj" Id="7e2db064-7704-4457-bb84-f5e09a2513e6" />
+  </Folder>
+  <Project Path="Src/OddsApi/OddsApi.csproj" Id="43c7a3f2-4085-4e4c-8703-b30df3263934" />
+</Solution>

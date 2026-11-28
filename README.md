@@ -106,11 +106,11 @@ Two failures are not wrapped: a network fault that survives the retries surfaces
 
 ## Target frameworks
 
-`net8.0` and `net10.0`.
+`net10.0` and `net11.0`.
 
 ## Build and test
 
-Install the .NET 10 SDK (10.0.402 or a later stable .NET 10 SDK, as configured in `global.json`) and the .NET 8 runtime to run both target frameworks.
+Install the .NET 11 SDK (11.0.100 or a later stable .NET 11 SDK, as configured in `global.json`) and the .NET 10 runtime to run both target frameworks.
 
 ```sh
 dotnet build OddsAPI.NET.slnx -c Release
